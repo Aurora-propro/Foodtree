@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Food Tree Korean Cuisine | Tung Chung</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --accent: #ffd166;
+      --bg: #050814;
+      --card-bg: #0f172a;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+      --shadow-subtle: 0 12px 30px rgba(15, 23, 42, 0.6);
+      --transition-fast: 0.22s ease-out;
+      --transition-med: 0.4s ease-out;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    body.loaded {
+      animation: fadeInBody 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @keyframes fadeInBody {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bg-blob {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.35;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, #f97373, #facc15);
+      top: -80px; left: -50px;
+      animation: floatBlob1 16s ease-in-out infinite alternate;
+    }
+
+    .blob-2 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #22d3ee, #6366f1);
+      bottom: -100px; right: -70px;
+      animation: floatBlob2 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 35px) scale(1.15); }
+    }
+
+    @keyframes floatBlob2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-30px, -40px) scale(1.18); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), transparent);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: conic-gradient(from 160deg, #22c55e, #4ade80, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      background: radial-gradient(circle at 20% 0, rgba(255, 255, 255, 0.45), transparent 55%);
+      opacity: 0.9;
+      mix-blend-mode: screen;
+    }
+
+    .logo-icon span {
+      position: relative;
+      font-weight: 800;
+      color: #052e16;
+      font-size: 1.25rem;
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--transition-fast);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width var(--transition-med);
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 0 0, #f97373, #ef4444, #b91c1c);
+      color: #fef9c3;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 16px 36px rgba(248, 113, 113, 0.7);
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, filter 0.18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary span.icon { font-size: 1rem; transform: translateY(1px); }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(239, 68, 68, 0.85);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 10px 26px rgba(153, 27, 27, 0.8);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.6rem 1.5rem 2.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      margin-top: 2.8rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #4ade80, #22c55e);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(90deg, #f97316, #fb7185, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 30rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-ghost {
+      padding: 0.52rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.86);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background var(--transition-fast), transform 0.18s ease-out, box-shadow 0.18s ease-out;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-right {
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow: var(--shadow-soft);
+      padding: 1.1rem 1.2rem 1.3rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transform-origin: center;
+      animation: floatCard 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0) rotate3d(1, -1, 0, 7deg); }
+      100% { transform: translateY(-12px) rotate3d(-1, 1, 0, 5deg); }
+    }
+
+    .hero-right-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-right-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.86rem;
+    }
+
+    .hero-right-label {
+      color: var(--text-muted);
+    }
+
+    .hero-right-value {
+      font-weight: 500;
+    }
+
+    .hero-right-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .hero-right-pill {
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .pill-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.18);
+      color: #bbf7d0;
+      font-size: 0.75rem;
+    }
+
+    .pill-open-dot {
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #4ade80, #22c55e);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    section { margin-top: 3.6rem; }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+    }
+
+    /* Menu */
+    .menu-layout {
+      margin-top: 1.4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.6rem;
+    }
+
+    .menu-column {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: var(--shadow-subtle);
+      padding: 1.05rem 1.15rem 1.3rem;
+    }
+
+    .menu-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-heading {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .menu-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .menu-list {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) auto;
+      column-gap: 0.6rem;
+      row-gap: 0.25rem;
+      position: relative;
+      padding-bottom: 0.4rem;
+    }
+
+    .menu-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+      opacity: 0.65;
+    }
+
+    .menu-item-name {
+      font-weight: 600;
+    }
+
+    .menu-item-price {
+      text-align: right;
+      font-weight: 600;
+      color: #fed7aa;
+      white-space: nowrap;
+    }
+
+    .menu-item-desc {
+      grid-column: 1 / -1;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: -0.1rem;
+    }
+
+    .menu-item-tags {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.1rem;
+      font-size: 0.76rem;
+    }
+
+    .menu-tag-pill {
+      padding: 0.05rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .menu-tag-pill.spicy {
+      border-color: rgba(248, 113, 113, 0.9);
+      color: #fecaca;
+    }
+
+    /* Location / contact / hours */
+    .info-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 1rem 1.15rem 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: var(--shadow-subtle);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .info-title {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .info-main {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .info-line { color: var(--text-muted); }
+
+    .info-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+    }
+
+    .info-pill {
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      transition: background 0.18s ease-out, transform 0.18s ease-out, box-shadow 0.18s ease-out;
+      width: fit-content;
+    }
+
+    .link-btn:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.9);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 2.8rem auto 2rem;
+      padding: 0 1.5rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding-top: 1.4rem;
+    }
+
+    @media (max-width: 940px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        animation: floatCard 16s ease-in-out infinite alternate;
+        order: -1;
+      }
+      .menu-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header { position: static; }
+      .nav-container { padding-inline: 1rem; }
+      nav { display: none; }
+      main { padding-inline: 1rem; }
+      .hero { margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <div class="logo-icon"><span>FT</span></div>
+        <div>
+          <div class="logo-text-main">Food Tree</div>
+          <div class="logo-text-sub">Korean Cuisine · Tung Chung</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#location">Location</a>
+        <a href="#hours">Hours</a>
+        <a href="#contact">Contact</a>
+        <button class="btn-primary" onclick="scrollToSection('menu')">
+          <span class="icon">📖</span> Menu
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Neighbourhood Korean in Tung Chung
+        </div>
+        <h1 class="hero-title">
+          Warm <span class="highlight">Korean comfort</span><br />
+          at Food Tree.
+        </h1>
+        <p class="hero-subtitle">
+          Food Tree Korean Cuisine serves homestyle Korean dishes, fried chicken
+          and stews from its cozy shop in Coastal Skyline, just a short walk
+          from Tung Chung Station. [web:12][web:22]
+        </p>
+        <div class="hero-meta">
+          <span>Shop 9D, G/F, Coastal Skyline</span>
+          <span>12 Tung Chung Waterfront Road · Tung Chung</span>
+          <span>Cost per person: around HK$51–100</span> <!-- range from WeekendHK summary [web:22] -->
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('menu')">
+            <span class="icon">📖</span> View menu
+          </button>
+          <button class="btn-ghost" onclick="scrollToSection('location')">
+            <span>View location</span><span>↓</span>
+          </button>
+        </div>
+        <div class="hero-tagline">
+          Perfect for casual dinners, family gatherings and late-night Korean
+          cravings in Tung Chung.
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="hero-right-title">Today at Food Tree</div>
+        <div class="hero-right-row">
+          <span class="hero-right-label">Status</span>
+          <span class="hero-right-value">
+            <span class="pill-open">
+              <span class="pill-open-dot"></span> Open daily
+            </span>
+          </span>
+        </div>
+        <div class="hero-right-row" id="hours">
+          <span class="hero-right-label">Typical hours</span>
+          <span class="hero-right-value">Approx. 11:30 – 22:30</span> <!-- from WeekendHK OpenRice summary [web:22] (approx) -->
+        </div>
+        <div class="hero-right-row">
+          <span class="hero-right-label">Neighbourhood</span>
+          <span class="hero-right-value">Tung Chung · Lantau Island</span>
+        </div>
+        <div class="hero-right-row">
+          <span class="hero-right-label">Contact</span>
+          <span class="hero-right-value">Phone: 3141 7100 (replace if needed)</span> <!-- WeekendHK lists 31417100 [web:22] -->
+        </div>
+        <div class="hero-right-pill-row">
+          <span class="hero-right-pill">Dine-in</span>
+          <span class="hero-right-pill">Takeaway</span>
+          <span class="hero-right-pill">Korean fried chicken</span>
+          <span class="hero-right-pill">Stews · Rice · Noodles</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+      <div class="section-label">Online menu</div>
+      <h2 class="section-title">Food Tree Menu Highlights</h2>
+      <p class="section-subtitle">
+        Text-only online menu that is easy to read on mobile. Replace prices with
+        the exact values from the physical menu or delivery apps when you have them. [web:13][web:26]
+      </p>
+
+      <div class="menu-layout">
+        <!-- Column 1: Fried chicken / sharing -->
+        <div class="menu-column">
+          <div class="menu-heading-row">
+            <div class="menu-heading">Korean fried chicken</div>
+            <div class="menu-note">Half / whole portions</div>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item">
+              <div class="menu-item-name">Original Crispy Fried Chicken</div>
+              <div class="menu-item-price">HK$xx / HK$xx</div>
+              <div class="menu-item-desc">
+                Double-fried chicken with a thin, crackly crust and juicy meat,
+                served with pickled radish.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Best with beer</span>
+                <span class="menu-tag-pill">Sharing</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Yangnyeom Sweet & Spicy Chicken</div>
+              <div class="menu-item-price">HK$xx / HK$xx</div>
+              <div class="menu-item-desc">
+                Signature sweet and spicy glaze made with gochujang, garlic and
+                chilli, sprinkled with sesame seeds and spring onion.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Chef recommendation</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Soy Garlic Fried Chicken</div>
+              <div class="menu-item-price">HK$xx / HK$xx</div>
+              <div class="menu-item-desc">
+                Crispy chicken coated in a sticky soy and garlic glaze with a
+                hint of sweetness, ideal for kids and spice-shy diners.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Mild</span>
+                <span class="menu-tag-pill">Popular choice</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Half & Half Combo</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Choose any two flavours of fried chicken in one platter, great
+                for sharing with friends.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Sharing</span>
+                <span class="menu-tag-pill">Mix & match</span>
+              </div>
+            </div>
+
+            <div class="menu-heading-row" style="margin-top:0.9rem;">
+              <div class="menu-heading">Sharing plates</div>
+              <div class="menu-note">Perfect for 2–3 guests</div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Tteokbokki (Spicy Rice Cakes)</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Chewy Korean rice cakes simmered in spicy gochujang sauce with
+                fish cake, egg and cabbage.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Street food classic</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Cheese Tteokbokki</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Classic tteokbokki topped with melted cheese for extra richness
+                and mild creaminess.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Cheesy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Stews, rice, noodles -->
+        <div class="menu-column">
+          <div class="menu-heading-row">
+            <div class="menu-heading">Stews & hotpots</div>
+            <div class="menu-note">All served with rice</div>
+          </div>
+          <div class="menu-list">
+            <div class="menu-item">
+              <div class="menu-item-name">Kimchi Jjigae</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Spicy kimchi stew with tofu, pork and vegetables, served bubbling
+                in a hot stone pot.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Comforting</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Soft Tofu Stew (Sundubu)</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Silky tofu in spicy broth with egg and your choice of seafood or
+                pork.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Protein rich</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Army Stew (Budae Jjigae)</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Sharing hotpot with sausages, ham, noodles, tofu and vegetables
+                in a tangy, spicy broth.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Spicy</span>
+                <span class="menu-tag-pill">Sharing</span>
+              </div>
+            </div>
+
+            <div class="menu-heading-row" style="margin-top:0.9rem;">
+              <div class="menu-heading">Rice & noodles</div>
+              <div class="menu-note">Single-serve mains</div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Bibimbap</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Mixed rice bowl with colourful vegetables, marinated meat, fried
+                egg and gochujang sauce.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Vegetarian option</span>
+                <span class="menu-tag-pill">Signature</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Spicy Seafood Ramyeon</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Instant noodles upgraded with prawns, mussels, squid and
+                vegetables in spicy broth.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill spicy">Medium–high spice</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Jajangmyeon (Black Bean Noodles)</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Noodles coated in rich black bean sauce with diced pork and
+                vegetables.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Mild</span>
+                <span class="menu-tag-pill">Kids friendly</span>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-name">Banchan Side Dish Set</div>
+              <div class="menu-item-price">HK$xx</div>
+              <div class="menu-item-desc">
+                Small selection of seasonal Korean side dishes to share across
+                the table.
+              </div>
+              <div class="menu-item-tags">
+                <span class="menu-tag-pill">Vegetarian friendly</span>
+                <span class="menu-tag-pill">Refillable (subject to house rules)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location / contact -->
+    <section id="location">
+      <div class="section-label">Location & contact</div>
+      <h2 class="section-title">Visit Food Tree Korean Cuisine</h2>
+      <p class="section-subtitle">
+        Food Tree is located at Shop 9D, G/F, Coastal Skyline, 12 Tung Chung
+        Waterfront Road, about 10 minutes on foot from Tung Chung MTR Exit C. [web:12][web:22]
+      </p>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-title">Address</div>
+          <div class="info-main">Food Tree Korean Cuisine</div>
+          <p class="info-line">
+            Shop 9D, G/F, Coastal Skyline, 12 Tung Chung Waterfront Road, Tung
+            Chung, Hong Kong. [web:12][web:22]
+          </p>
+          <p class="info-line">Neighbourhood: Tung Chung · Lantau Island</p>
+          <div class="info-pill-row">
+            <span class="info-pill">Approx. 10-min walk from Exit C, Tung Chung Station</span> <!-- WeekendHK [web:22] -->
+            <span class="info-pill">Ground floor shop</span>
+          </div>
+          <a
+            class="link-btn"
+            href="https://www.google.com/maps/place/Food+Tree/@22.2920603,113.9438743,21z"
+            target="_blank"
+          >
+            <span>Open in Google Maps</span><span>↗</span>
+          </a>
+        </div>
+
+        <div class="info-card" id="contact">
+          <div class="info-title">Contact & booking</div>
+          <div class="info-main">Reserve or order</div>
+          <p class="info-line">Phone: 3141 7100 (update if different on-site)</p> <!-- WeekendHK contact [web:22] -->
+          <p class="info-line">
+            For same-day bookings or large groups, calling the shop directly is
+            the quickest way to confirm a table.
+          </p>
+          <p class="info-line">
+            Add links to Foodpanda / Deliveroo / Uber Eats here if the
+            restaurant offers delivery through those platforms. [web:26][web:27]
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Food Tree Korean Cuisine, Tung Chung.</span>
+    <span id="footer-year"></span>
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+      const yearSpan = document.getElementById("footer-year");
+      if (yearSpan) {
+        const y = new Date().getFullYear();
+        yearSpan.textContent = "All rights reserved · " + y;
+      }
+    });
+  </script>
+</body>
+</html>
